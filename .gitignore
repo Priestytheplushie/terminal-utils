@@ -1,0 +1,4 @@
+.tabs/
+*.exe
+.DS_Store
+Thumbs.db
