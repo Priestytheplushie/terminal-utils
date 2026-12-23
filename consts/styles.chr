@@ -1,0 +1,142 @@
+audible note Style {
+	muted string fg;
+	muted string bg;
+	muted bool is_bold;
+	muted bool is_dim;
+	muted bool is_underline;
+
+	init() {
+		self.fg = "";
+		self.bg = "";
+		self.is_bold = false;
+		self.is_dim = false;
+		self.is_underline = false;
+	}
+
+	audible func black() Style {
+		self.fg = "\x1b[30m";
+		return self;
+	}
+
+	audible func red() Style {
+		self.fg = "\x1b[31m";
+		return self;
+	}
+
+	audible func green() Style {
+		self.fg = "\x1b[32m";
+		return self;
+	}
+
+	audible func yellow() Style {
+		self.fg = "\x1b[33m";
+		return self;
+	}
+
+	audible func blue() Style {
+		self.fg = "\x1b[34m";
+		return self;
+	}
+
+	audible func magenta() Style {
+		self.fg = "\x1b[35m";
+		return self;
+	}
+
+	audible func cyan() Style {
+		self.fg = "\x1b[36m";
+		return self;
+	}
+
+	audible func white() Style {
+		self.fg = "\x1b[37m";
+		return self;
+	}
+
+	audible func gray() Style {
+		self.fg = "\x1b[90m";
+		return self;
+	}
+
+	audible func fg_rgb(int r, int g, int b) Style {
+		self.fg = "\x1b[38;2;" + str(r) + ";" + str(g) + ";" + str(b) + "m";
+		return self;
+	}
+
+	audible func bg_black() Style {
+		self.bg = "\x1b[40m";
+		return self;
+	}
+
+	audible func bg_red() Style {
+		self.bg = "\x1b[41m";
+		return self;
+	}
+
+	audible func bg_green() Style {
+		self.bg = "\x1b[42m";
+		return self;
+	}
+
+	audible func bg_yellow() Style {
+		self.bg = "\x1b[43m";
+		return self;
+	}
+
+	audible func bg_blue() Style {
+		self.bg = "\x1b[44m";
+		return self;
+	}
+
+	audible func bg_magenta() Style {
+		self.bg = "\x1b[45m";
+		return self;
+	}
+
+	audible func bg_cyan() Style {
+		self.bg = "\x1b[46m";
+		return self;
+	}
+
+	audible func bg_white() Style {
+		self.bg = "\x1b[47m";
+		return self;
+	}
+
+	audible func bg_rgb(int r, int g, int b) Style {
+		self.bg = "\x1b[48;2;" + str(r) + ";" + str(g) + ";" + str(b) + "m";
+		return self;
+	}
+
+	audible func bold() Style {
+		self.is_bold = true;
+		return self;
+	}
+
+	audible func dim() Style {
+		self.is_dim = true;
+		return self;
+	}
+
+	audible func underline() Style {
+		self.is_underline = true;
+		return self;
+	}
+
+	audible func paint(string text) string {
+		string prefix = self.fg + self.bg;
+		if (self.is_bold) {
+			prefix += "\x1b[1m";
+		}
+		if (self.is_dim) {
+			prefix += "\x1b[2m";
+		}
+		if (self.is_underline) {
+			prefix += "\x1b[4m";
+		}
+		if (len(prefix) == 0) {
+			return text;
+		}
+		return prefix + text + "\x1b[0m";
+	}
+}

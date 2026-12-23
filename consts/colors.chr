@@ -1,0 +1,55 @@
+audible const string RESET = "\x1b[0m";
+audible const string FG_RESET = "\x1b[39m";
+audible const string BG_RESET = "\x1b[49m";
+
+audible func red(string s) string {
+	return "\x1b[31m" + s + "\x1b[39m";
+}
+
+audible func green(string s) string {
+	return "\x1b[32m" + s + "\x1b[39m";
+}
+
+audible func yellow(string s) string {
+	return "\x1b[33m" + s + "\x1b[39m";
+}
+
+audible func blue(string s) string {
+	return "\x1b[34m" + s + "\x1b[39m";
+}
+
+audible func magenta(string s) string {
+	return "\x1b[35m" + s + "\x1b[39m";
+}
+
+audible func cyan(string s) string {
+	return "\x1b[36m" + s + "\x1b[39m";
+}
+
+audible func white(string s) string {
+	return "\x1b[37m" + s + "\x1b[39m";
+}
+
+audible func gray(string s) string {
+	return "\x1b[90m" + s + "\x1b[39m";
+}
+
+audible func bold(string s) string {
+	return "\x1b[1m" + s + "\x1b[22m";
+}
+
+audible func dim(string s) string {
+	return "\x1b[2m" + s + "\x1b[22m";
+}
+
+audible func underline(string s) string {
+	return "\x1b[4m" + s + "\x1b[24m";
+}
+
+audible func rgb(string s, int r, int g, int b) string {
+	return "\x1b[38;2;" + str(r) + ";" + str(g) + ";" + str(b) + "m" + s + "\x1b[39m";
+}
+
+audible func bg_rgb(string s, int r, int g, int b) string {
+	return "\x1b[48;2;" + str(r) + ";" + str(g) + ";" + str(b) + "m" + s + "\x1b[49m";
+}

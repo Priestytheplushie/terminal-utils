@@ -1,5 +1,0 @@
-import "math";
-
-func main() {
-	println("Hello, Chord! PI =", math.PI);
-}

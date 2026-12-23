@@ -1,0 +1,19 @@
+audible func clear() {
+	print("\x1b[2J\x1b[H");
+}
+
+audible func move_to(int row, int col) {
+	print("\x1b[" + str(row) + ";" + str(col) + "H");
+}
+
+audible func hide_cursor() {
+	print("\x1b[?25l");
+}
+
+audible func show_cursor() {
+	print("\x1b[?25h");
+}
+
+audible func reset_all() {
+	print("\x1b[0m");
+}
