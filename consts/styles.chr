@@ -1,3 +1,7 @@
+/// Reusable, chainable ANSI style builder for terminal text.
+
+/// Composes foreground color, background color, and text attributes into a reusable style.
+/// Chain modifier methods on Style() and call .paint(text) to render.
 audible note Style {
 	muted string fg;
 	muted string bg;
@@ -13,116 +17,139 @@ audible note Style {
 		self.is_underline = false;
 	}
 
+	/// Sets the foreground (text) color to black.
 	audible func black() Style {
 		self.fg = "\x1b[30m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to red.
 	audible func red() Style {
 		self.fg = "\x1b[31m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to green.
 	audible func green() Style {
 		self.fg = "\x1b[32m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to yellow.
 	audible func yellow() Style {
 		self.fg = "\x1b[33m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to blue.
 	audible func blue() Style {
 		self.fg = "\x1b[34m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to magenta.
 	audible func magenta() Style {
 		self.fg = "\x1b[35m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to cyan.
 	audible func cyan() Style {
 		self.fg = "\x1b[36m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to white.
 	audible func white() Style {
 		self.fg = "\x1b[37m";
 		return self;
 	}
 
+	/// Sets the foreground (text) color to gray.
 	audible func gray() Style {
 		self.fg = "\x1b[90m";
 		return self;
 	}
 
+	/// Sets a 24-bit RGB foreground (text) color (r, g, b in 0..255).
 	audible func fg_rgb(int r, int g, int b) Style {
 		self.fg = "\x1b[38;2;" + str(r) + ";" + str(g) + ";" + str(b) + "m";
 		return self;
 	}
 
+	/// Sets the background color to black.
 	audible func bg_black() Style {
 		self.bg = "\x1b[40m";
 		return self;
 	}
 
+	/// Sets the background color to red.
 	audible func bg_red() Style {
 		self.bg = "\x1b[41m";
 		return self;
 	}
 
+	/// Sets the background color to green.
 	audible func bg_green() Style {
 		self.bg = "\x1b[42m";
 		return self;
 	}
 
+	/// Sets the background color to yellow.
 	audible func bg_yellow() Style {
 		self.bg = "\x1b[43m";
 		return self;
 	}
 
+	/// Sets the background color to blue.
 	audible func bg_blue() Style {
 		self.bg = "\x1b[44m";
 		return self;
 	}
 
+	/// Sets the background color to magenta.
 	audible func bg_magenta() Style {
 		self.bg = "\x1b[45m";
 		return self;
 	}
 
+	/// Sets the background color to cyan.
 	audible func bg_cyan() Style {
 		self.bg = "\x1b[46m";
 		return self;
 	}
 
+	/// Sets the background color to white.
 	audible func bg_white() Style {
 		self.bg = "\x1b[47m";
 		return self;
 	}
 
+	/// Sets a 24-bit RGB background color (r, g, b in 0..255).
 	audible func bg_rgb(int r, int g, int b) Style {
 		self.bg = "\x1b[48;2;" + str(r) + ";" + str(g) + ";" + str(b) + "m";
 		return self;
 	}
 
+	/// Enables bold text rendering.
 	audible func bold() Style {
 		self.is_bold = true;
 		return self;
 	}
 
+	/// Enables dim text rendering.
 	audible func dim() Style {
 		self.is_dim = true;
 		return self;
 	}
 
+	/// Enables underlined text rendering.
 	audible func underline() Style {
 		self.is_underline = true;
 		return self;
 	}
 
+	/// Applies the composed ANSI styles to text and resets with \x1b[0m at the end.
 	audible func paint(string text) string {
 		string prefix = self.fg + self.bg;
 		if (self.is_bold) {

@@ -1,3 +1,5 @@
+/// Interactive prompt, menu, layout, and text animation helpers for CLIs and text games.
+
 import "strings";
 import "time";
 
@@ -20,11 +22,13 @@ muted func is_valid_int_str(string s) bool {
 	return true;
 }
 
+/// Prints prompt without a newline and returns the line entered by the user.
 audible func input(string prompt) string {
 	print(prompt);
 	return read_line();
 }
 
+/// Prompts the user for an integer, re-prompting on invalid input instead of panicking.
 audible func input_int(string prompt) int {
 	while (true) {
 		print(prompt);
@@ -37,6 +41,8 @@ audible func input_int(string prompt) int {
 	return 0;
 }
 
+/// Displays numbered options (1..N) and re-prompts until valid.
+/// Returns the selected 0-based index into options.
 audible func menu(string prompt, string[] options) int {
 	if (len(options) == 0) {
 		panic("terminal_utils.menu: options cannot be empty");
@@ -55,11 +61,13 @@ audible func menu(string prompt, string[] options) int {
 	return 0;
 }
 
+/// Prints prompt and waits until the user presses Enter.
 audible func pause(string prompt) {
 	print(prompt);
 	read_line();
 }
 
+/// Returns ch repeated width times to form a horizontal divider line.
 audible func hr(int width, string ch) string {
 	if (width <= 0) {
 		return "";
@@ -67,6 +75,19 @@ audible func hr(int width, string ch) string {
 	return strings.repeat(ch, width);
 }
 
+/// Centers text within width characters using pad_ch on both sides.
+/// Returns text unchanged if it is already at least width characters long or pad_ch is empty.
+audible func center(string text, int width, string pad_ch) string {
+	if (len(text) >= width || width <= 0 || len(pad_ch) == 0) {
+		return text;
+	}
+	int total_pad = width - len(text);
+	int left_pad = total_pad / 2;
+	int right_pad = total_pad - left_pad;
+	return strings.repeat(pad_ch, left_pad) + text + strings.repeat(pad_ch, right_pad);
+}
+
+/// Builds a clamped progress or health bar string like "[######----]".
 audible func bar(int cur, int max_val, int width, string fill, string empty) string {
 	if (width <= 0) {
 		return "[]";
@@ -85,6 +106,7 @@ audible func bar(int cur, int max_val, int width, string fill, string empty) str
 	return "[" + strings.repeat(fill, filled) + strings.repeat(empty, width - filled) + "]";
 }
 
+/// Prints text one character at a time, pausing delay_ms milliseconds between characters.
 audible func typewriter(string text, int delay_ms) {
 	for (char c in text) {
 		print(str(c));
@@ -95,6 +117,7 @@ audible func typewriter(string text, int delay_ms) {
 	println();
 }
 
+/// Prints an ASCII border box around lines with an optional title.
 audible func box(string title, string[] lines) {
 	int inner_w = len(title);
 	if (len(title) > 0) {

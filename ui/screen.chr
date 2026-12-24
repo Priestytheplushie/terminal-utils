@@ -1,19 +1,26 @@
+/// ANSI terminal screen and cursor control helpers.
+
+/// Clears the terminal screen and moves the cursor to the top-left corner.
 audible func clear() {
 	print("\x1b[2J\x1b[H");
 }
 
+/// Moves the terminal cursor to the given 1-based row and column.
 audible func move_to(int row, int col) {
 	print("\x1b[" + str(row) + ";" + str(col) + "H");
 }
 
+/// Hides the terminal cursor.
 audible func hide_cursor() {
 	print("\x1b[?25l");
 }
 
+/// Restores the terminal cursor after calling hide_cursor().
 audible func show_cursor() {
 	print("\x1b[?25h");
 }
 
+/// Prints a full ANSI reset (\x1b[0m) to clear all active styling.
 audible func reset_all() {
 	print("\x1b[0m");
 }
